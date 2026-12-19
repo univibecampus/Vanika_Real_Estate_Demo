@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanika Real Estate | Barakhamba Road, Connaught Place</title>
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #11161f;
+      --surface-2: #18202c;
+      --text: #f3f6fa;
+      --muted: #98a4b5;
+      --gold: #d6b25e;
+      --gold-soft: rgba(214, 178, 94, 0.14);
+      --border: rgba(255, 255, 255, 0.09);
+      --wa: #25d366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Demo Banner */
+    .demo-bar {
+      background: rgba(214, 178, 94, 0.12);
+      border-bottom: 1px solid rgba(214, 178, 94, 0.28);
+      color: var(--gold);
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 14px;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 11, 16, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand strong { display: block; font-size: 17px; letter-spacing: 0.8px; color: var(--gold); }
+    .brand span { font-size: 11px; color: var(--muted); }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      border: 1px solid var(--border); cursor: pointer; transition: 0.2s;
+    }
+    .btn-gold { background: var(--gold); color: #080b10; border-color: var(--gold); }
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-wa { background: var(--wa); color: #06140b; border-color: var(--wa); }
+    .btn-wa:hover { filter: brightness(1.06); }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: var(--text); }
+    .btn-ghost:hover { background: var(--surface-2); }
+
+    /* Hero */
+    .hero {
+      padding: 105px 0 84px;
+      background:
+        linear-gradient(100deg, rgba(8,11,16,0.95) 0%, rgba(8,11,16,0.78) 55%, rgba(8,11,16,0.52) 100%),
+        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block; padding: 6px 13px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold); font-size: 12px; font-weight: 600;
+      margin-bottom: 18px; border: 1px solid rgba(214, 178, 94, 0.35);
+    }
+    h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; max-width: 820px; }
+    .hero p { margin-top: 18px; color: #cad3e0; max-width: 650px; font-size: 18px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-top: 52px;
+    }
+    .stat {
+      background: rgba(17, 22, 31, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .stat strong { font-size: 24px; color: var(--gold); display: block; }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 78px 0; border-bottom: 1px solid var(--border); }
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
+      gap: 16px; margin-bottom: 30px;
+    }
+    .sec-head h2 { font-size: clamp(26px, 3.2vw, 36px); }
+    .sub { color: var(--muted); font-size: 15px; max-width: 640px; margin-top: 6px; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 13px; cursor: pointer;
+    }
+    .tab.active { background: var(--gold); color: #080b10; border-color: var(--gold); font-weight: 700; }
+
+    /* Listings Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; transition: 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(214, 178, 94, 0.45); }
+    .thumb { position: relative; height: 225px; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; display: block; }
+    .card:hover .thumb img { transform: scale(1.06); }
+    .overlay {
+      position: absolute; inset: 0; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(180deg, rgba(8,11,16,0.4) 0%, rgba(8,11,16,0.08) 45%, rgba(8,11,16,0.9) 100%);
+    }
+    .tag {
+      align-self: flex-start; font-size: 11px; font-weight: 700; padding: 5px 10px;
+      border-radius: 999px; background: rgba(8,11,16,0.78); color: var(--gold);
+      border: 1px solid rgba(214, 178, 94, 0.45);
+    }
+    .price { font-size: 23px; font-weight: 800; color: #fff; }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .card-body h3 { font-size: 19px; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .card-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 12px; }
+    .card-actions .btn { flex: 1; padding: 10px 12px; }
+
+    /* Services & Process */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .box .num { color: var(--gold); font-size: 13px; font-weight: 700; margin-bottom: 10px; display: block; }
+    .box h3 { font-size: 18px; margin-bottom: 8px; }
+    .box p { font-size: 14px; color: var(--muted); }
+
+    /* Split About / Calculator */
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: center; }
+    .photo-frame {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border); height: 380px;
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .calc-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+    }
+    .calc-row { display: grid; gap: 12px; margin-top: 16px; }
+    .calc-result {
+      margin-top: 18px; padding: 16px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid rgba(214, 178, 94, 0.35);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .calc-result strong { font-size: 24px; color: var(--gold); }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none; color: var(--text);
+      padding: 18px 20px; font-size: 15px; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-a { display: none; padding: 0 20px 18px; color: var(--muted); font-size: 14px; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Form */
+    .booking {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;
+    }
+    form { display: grid; gap: 12px; }
+    label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 14px;
+    }
+
+    /* Footer */
+    footer { padding: 40px 0; color: var(--muted); font-size: 13px; }
+    .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-bottom: 24px; }
+    .foot-grid h4 { color: var(--text); margin-bottom: 10px; font-size: 14px; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      background: var(--wa); color: #06140b; font-weight: 700; font-size: 14px;
+      padding: 13px 18px; border-radius: 999px; box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .nav-actions .btn-ghost { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    Interactive Preview Concept for <strong>Vanika Real Estate</strong> (Barakhamba Rd, CP) — Sample inventory shown for demonstration
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <strong>VANIKA REAL ESTATE</strong>
+        <span>Barakhamba Rd, Connaught Place, New Delhi</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#listings">Properties</a>
+        <a href="#services">Services</a>
+        <a href="#calculator">Yield Tool</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="tel:09958774572">099587 74572</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener"
+           href="https://wa.me/919958774572?text=Hello%20Vanika%20Real%20Estate%2C%20I%20would%20like%20to%20schedule%20a%20consultation.">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" style="border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="badge">Commercial, Pre-Leased &amp; Luxury Advisory • Central Delhi</div>
+      <h1>Trophy Office Spaces &amp; Prime Real Estate on Barakhamba Road</h1>
+      <p>
+        Vanika Real Estate connects corporate buyers, investors, and families with verified commercial
+        floors, high-yield pre-leased assets, and luxury residences across Connaught Place and Delhi-NCR.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#listings">View 6 Featured Properties</a>
+        <a class="btn btn-ghost" href="#book">Book Free Site Visit</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>Barakhamba Rd</strong><span>Prime Connaught Place Hub</span></div>
+        <div class="stat"><strong>6% – 8%</strong><span>Pre-Leased Commercial Yield</span></div>
+        <div class="stat"><strong>1-Click</strong><span>Brochure &amp; Floorplan on WhatsApp</span></div>
+        <div class="stat"><strong>NRI Desk</strong><span>Live Video Walkthroughs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section id="listings">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Featured Properties &amp; Mandates</h2>
+          <p class="sub">Filter by category and tap Brochure or Visit to connect directly on WhatsApp.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-filter="all">All (6)</button>
+          <button class="tab" data-filter="commercial">Commercial</button>
+          <button class="tab" data-filter="preleased">Pre-Leased</button>
+          <button class="tab" data-filter="retail">Retail</button>
+          <button class="tab" data-filter="luxury">Luxury</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="cards">
+        <article class="card" data-type="commercial">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Corporate Office Floor" />
+            <div class="overlay">
+              <span class="tag">COMMERCIAL • CP</span>
+              <div class="price">₹6.50 Cr</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Barakhamba Executive Floor</h3>
+            <div class="meta">3,200 sq.ft • Furnished • 2 min to Metro</div>
+            <div class="card-actions">
+              <button class="btn btn-gold" onclick="requestBrochure('Barakhamba Executive Floor')">Brochure</button>
+              <button class="btn btn-ghost" onclick="bookProperty('Barakhamba Executive Floor')">Book Visit</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="preleased">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=900&q=80" alt="Pre-Leased Office" />
+            <div class="overlay">
+              <span class="tag">PRE-LEASED • 7.2% ROI</span>
+              <div class="price">₹11.80 Cr</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>CP Corporate Suite (Leased)</h3>
+            <div class="meta">4,900 sq.ft • MNC Tenant • 9-Year Lease</div>
+            <div class="card-actions">
+              <button class="btn btn-gold" onclick="requestBrochure('CP Corporate Suite (Leased)')">Brochure</button>
+              <button class="btn btn-ghost" onclick="bookProperty('CP Corporate Suite (Leased)')">Book Visit</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="retail">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=80" alt="Connaught Place Showroom" />
+            <div class="overlay">
+              <span class="tag">RETAIL • OUTER CIRCLE</span>
+              <div class="price">₹9.40 Cr</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>High-Street Showroom Space</h3>
+            <div class="meta">1,850 sq.ft • Ground Floor • Corner Frontage</div>
+            <div class="card-actions">
+              <button class="btn btn-gold" onclick="requestBrochure('High-Street Showroom Space')">Brochure</button>
+              <button class="btn btn-ghost" onclick="bookProperty('High-Street Showroom Space')">Book Visit</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="luxury">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" alt="Luxury Residence" />
+            <div class="overlay">
+              <span class="tag">LUXURY • CENTRAL DELHI</span>
+              <div class="price">₹16.50 Cr</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Signature 4 BHK Residence</h3>
+            <div class="meta">4,100 sq.ft • Private Lift • Reserved Parking</div>
+            <div class="card-actions">
+              <button class="btn btn-gold" onclick="requestBrochure('Signature 4 BHK Residence')">Brochure</button>
+              <button class="btn btn-ghost" onclick="bookProperty('Signature 4 BHK Residence')">Book Visit</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="commercial">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80" alt="Boutique Office" />
+            <div class="overlay">
+              <span class="tag">COMMERCIAL • KG MARG</span>
+              <div class="price">₹1.45 L/mo</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Ready-to-Move Boutique Office</h3>
+            <div class="meta">1,400 sq.ft • 18 Workstations • Reception</div>
+            <div class="card-actions">
+              <button class="btn btn-gold" onclick="requestBrochure('Ready-to-Move Boutique Office')">Brochure</button>
+              <button class="btn btn-ghost" onclick="bookProperty('Ready-to-Move Boutique Office')">Book Visit</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="luxury">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Penthouse Living" />
+            <div class="overlay">
+              <span class="tag">LUXURY • SOUTH DELHI</span>
+              <div class="price">₹12.90 Cr</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>South Delhi Duplex Floor</h3>
+            <div class="meta">3,800 sq.ft • Terrace Lounge • Gated Lane</div>
+            <div class="card-actions">
+              <button class="btn btn-gold" onclick="requestBrochure('South Delhi Duplex Floor')">Brochure</button>
+              <button class="btn btn-ghost" onclick="bookProperty('South Delhi Duplex Floor')">Book Visit</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Our Advisory Services</h2>
+          <p class="sub">End-to-end real estate execution with transparent documentation.</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="box">
+          <span class="num">01</span>
+          <h3>Commercial Leasing</h3>
+          <p>Corporate office floors, coworking spaces, and flagship retail showrooms in Connaught Place &amp; KG Marg.</p>
+        </div>
+        <div class="box">
+          <span class="num">02</span>
+          <h3>Pre-Leased Investments</h3>
+          <p>Income-generating commercial assets leased to banks, MNCs, and established retail brands.</p>
+        </div>
+        <div class="box">
+          <span class="num">03</span>
+          <h3>Luxury Residential</h3>
+          <p>Curated builder floors, bungalows, and penthouses across Central and South Delhi.</p>
+        </div>
+        <div class="box">
+          <span class="num">04</span>
+          <h3>Title &amp; Documentation</h3>
+          <p>Complete due diligence, lease drafting, registration coordination, and NRI remote support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + RENTAL YIELD CALCULATOR -->
+  <section id="about">
+    <div class="container split">
+      <div class="photo-frame">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80" alt="Modern Commercial Architecture" />
+      </div>
+      <div>
+        <div class="badge">Why Vanika Real Estate</div>
+        <h2 style="font-size:32px; line-height:1.15;">Local CP Market Depth, Direct Owner Access</h2>
+        <p class="sub" style="margin-top:14px;">
+          Located right on Barakhamba Road in Connaught Place, we focus on verified mandates so serious buyers
+          and tenants don't waste time on outdated portal listings.
+        </p>
+        <div class="grid-4" style="grid-template-columns:1fr 1fr; margin-top:24px;">
+          <div class="box" style="padding:16px;"><h3>Direct Pricing</h3><p>No inflated middleman quotes.</p></div>
+          <div class="box" style="padding:16px;"><h3>Fast Shortlist</h3><p>3–5 matching options in 24 hrs.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="container split">
+      <div>
+        <div class="badge">Interactive Investor Tool</div>
+        <h2 style="font-size:32px;">Quick Rental Yield Calculator</h2>
+        <p class="sub" style="margin-top:10px;">
+          Check the annual return on any commercial office or pre-leased property in Connaught Place in seconds.
+        </p>
+      </div>
+      <div class="calc-box">
+        <div class="calc-row">
+          <div>
+            <label for="propPrice">Property Price (₹ Lakh)</label>
+            <input type="number" id="propPrice" value="650" min="10" />
+          </div>
+          <div>
+            <label for="monthlyRent">Expected Monthly Rent (₹)</label>
+            <input type="number" id="monthlyRent" value="380000" min="1000" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <div>
+            <div class="meta">Estimated Annual Yield</div>
+            <strong id="yieldOut">7.02%</strong>
+          </div>
+          <div style="text-align:right;">
+            <div class="meta">Annual Rent</div>
+            <strong id="annualOut" style="font-size:18px; color:var(--text);">₹45.60 L</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <h2>Client Feedback</h2>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <p>"Shortlisted three clean Barakhamba Road office floors in one afternoon. Smooth negotiation and zero hidden surprises."</p>
+          <div class="meta" style="margin-top:14px; color:var(--gold);">— Rajeev Malhotra, Corporate Tenant</div>
+        </div>
+        <div class="box">
+          <p>"Picked up a pre-leased CP commercial suite with transparent lease documents. The WhatsApp updates made everything effortless."</p>
+          <div class="meta" style="margin-top:14px; color:var(--gold);">— Anita Khanna, Investor</div>
+        </div>
+        <div class="box">
+          <p>"Since I live abroad, their video walkthroughs saved me a trip before finalizing the site visit for my family."</p>
+          <div class="meta" style="margin-top:14px; color:var(--gold);">— Vikram Sethi, NRI Buyer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container" style="max-width:840px;">
+      <div class="sec-head"><h2>Frequently Asked Questions</h2></div>
+      <div class="faq-item">
+        <button class="faq-q">Do you arrange same-day site visits in Connaught Place? <span>+</span></button>
+        <div class="faq-a">Yes, for most commercial and ready-to-move floors on Barakhamba Road and KG Marg, same-day visits can be scheduled via WhatsApp.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I get property brochures before calling? <span>+</span></button>
+        <div class="faq-a">Absolutely. Tap any "Brochure" button above and our team will share the floorplan and exact commercial terms on WhatsApp.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you assist NRI investors with documentation? <span>+</span></button>
+        <div class="faq-a">Yes, we coordinate live video tours, legal title checks, and power-of-attorney/registration workflows.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" style="border-bottom:none;">
+    <div class="container">
+      <div class="booking">
+        <div>
+          <div class="badge">Direct Routing</div>
+          <h2>Schedule a Private Site Visit</h2>
+          <p class="sub" style="margin-top:10px;">
+            Fill out your requirement and it opens directly in WhatsApp with <strong>Vanika Real Estate (09958774572)</strong>.
+          </p>
+          <p class="meta" style="margin-top:20px;">
+            📍 Barakhamba Road, Connaught Place, New Delhi<br />
+            📞 +91 99587 74572
+          </p>
+        </div>
+        <form id="visitForm">
+          <input type="text" id="clientName" placeholder="Your Full Name" required />
+          <input type="tel" id="clientPhone" placeholder="Mobile / WhatsApp Number" required />
+          <select id="assetType">
+            <option value="Barakhamba Executive Floor">Barakhamba Executive Floor</option>
+            <option value="CP Corporate Suite (Leased)">CP Corporate Suite (Leased)</option>
+            <option value="High-Street Showroom Space">High-Street Showroom Space</option>
+            <option value="Signature 4 BHK Residence">Signature 4 BHK Residence</option>
+            <option value="Ready-to-Move Boutique Office">Ready-to-Move Boutique Office</option>
+            <option value="South Delhi Duplex Floor">South Delhi Duplex Floor</option>
+          </select>
+          <textarea id="clientNote" rows="2" placeholder="Budget / Area requirement (optional)"></textarea>
+          <button class="btn btn-wa" type="submit">Send Inquiry via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4>VANIKA REAL ESTATE</h4>
+          <p>Barakhamba Road, Connaught Place, New Delhi</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="#listings">Properties</a> • <a href="#services">Services</a> • <a href="#calculator">Yield Tool</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Phone / WhatsApp: +91 99587 74572</p>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <span>© 2026 Vanika Real Estate. Demo concept for preview.</span>
+        <span>Barakhamba Rd, CP</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" target="_blank" rel="noopener"
+     href="https://wa.me/919958774572?text=Hello%20Vanika%20Real%20Estate%2C%20I%20saw%20your%20website%20and%20want%20to%20discuss%20a%20property.">
+    Chat on WhatsApp
+  </a>
+
+  <script>
+    // Filter tabs
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('#cards .card');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.type === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // WhatsApp helpers
+    function openWA(text) {
+      window.open(`https://wa.me/919958774572?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+    function requestBrochure(title) {
+      openWA(`Hello Vanika Real Estate, please share the brochure & details for: ${title}.`);
+    }
+    function bookProperty(title) {
+      document.getElementById('assetType').value = title;
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    }
+    document.getElementById('visitForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const asset = document.getElementById('assetType').value;
+      const note = document.getElementById('clientNote').value.trim();
+      openWA(`Hello Vanika Real Estate, I am ${name} (${phone}). Interested in ${asset}.${note ? ' Note: ' + note : ''}`);
+    });
+
+    // Rental yield calculator
+    const priceIn = document.getElementById('propPrice');
+    const rentIn = document.getElementById('monthlyRent');
+    const yieldOut = document.getElementById('yieldOut');
+    const annualOut = document.getElementById('annualOut');
+    function calcYield() {
+      const priceRs = Math.max(1, parseFloat(priceIn.value || 0)) * 100000;
+      const annual = Math.max(0, parseFloat(rentIn.value || 0)) * 12;
+      yieldOut.textContent = ((annual / priceRs) * 100).toFixed(2) + '%';
+      annualOut.textContent = '₹' + (annual / 100000).toFixed(2) + ' L';
+    }
+    priceIn.addEventListener('input', calcYield);
+    rentIn.addEventListener('input', calcYield);
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+        btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+      });
+    });
+  </script>
+</body>
+</html>
